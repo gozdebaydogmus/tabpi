@@ -211,3 +211,5 @@ __marimo__/
 
 
 wandb/
+logs/
+run_tabpi.sh
