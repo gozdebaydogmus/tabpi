@@ -71,10 +71,15 @@ def rollout(
 
     env.reset()
 
-    imageio.mimsave(f"ObsVids/{env_name}_rollout{random.randint(1, 1000)}.mp4", frames, fps=30)
+    import os
 
-    return {
-        f"{env_name}/video": wandb.Video(f"ObsVids/{env_name}_rollout.mp4", format="mp4"),
-        "len": len(frames),
-        "sr": successes,
-    }
+    os.makedirs("ObsVids", exist_ok=True)
+
+    video_path = f"ObsVids/{env_name}_rollout.mp4"
+
+    imageio.mimsave(video_path, frames, fps=30)
+
+    return {f"{env_name}/video": wandb.Video(video_path, format="mp4"),"len": len(frames),"sr": successes,}
+
+    # imageio.mimsave(f"ObsVids/{env_name}_rollout{random.randint(1, 1000)}.mp4", frames, fps=30)
+    # return {f"{env_name}/video": wandb.Video(f"ObsVids/{env_name}_rollout.mp4", format="mp4"),"len": len(frames),"sr": successes,}
