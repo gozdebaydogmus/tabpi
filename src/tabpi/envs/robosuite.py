@@ -35,8 +35,8 @@ class RoboSuiteFactory(EnvFactory):
 
     def build(self):
         controller_config = load_controller_config(default_controller="OSC_POSE")
-        controller_config["control_delta"] = False
-
+        # controller_config["control_delta"] = False
+        controller_config["control_delte"] = True
         env_kwargs = {
             "env_name": self.task,
             "robots": "Panda",

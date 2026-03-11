@@ -50,7 +50,8 @@ def rollout(
         states = np.array(env.get_state())
 
         with timer("fwd"):
-            actions = policy(states) if not isinstance(policy, np.ndarray) else np.stack([policy[i]] * env.n_envs)
+            # actions = policy(states) if not isinstance(policy, np.ndarray) else np.stack([policy[i]] * env.n_envs)
+            actions = policy(states) if not isinstance(policy, np.ndarray) else np.stack([policy[min(i, len(policy)-1)]] * env.n_envs)
         with timer(env_name):
             obs, rewards, dones, _info = env.step(actions)
 
