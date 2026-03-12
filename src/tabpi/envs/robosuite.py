@@ -60,6 +60,12 @@ class RoboSuiteFactory(EnvFactory):
         data_path = self.suites_path / "ph" / "demo.hdf5"
 
         tree = h5_to_tree(data_path)
+
+
+        demos = list(tree["data"].keys())
+        tree["data"] = {k: tree["data"][k] for k in demos[:int(len(demos)*0.3)]}
+
+
         return tree
 
     def check_download(self):
