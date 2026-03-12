@@ -34,7 +34,8 @@ def rollout(
     timer: Any,
     overfit: bool = False,
     demo: bool = False,
-    init_state=None,
+    init_state: Any = None,
+    run_num: int = 1,
 ) -> dict[str, Any]:
     env_name = "demo" if demo else "sim"
     if overfit:
@@ -59,10 +60,10 @@ def rollout(
         frames.append(obs["agentview_image"][::-1])
 
         dones = dones  # np.array(dones)
-        rewards = rewards  # np.array(rewards)
+        rewards = env.env._check_success()  # np.array(rewards)
         successes = rewards  # rewards.sum(axis=-1)
 
-        desc = f"Step: {len(frames)}/{max_steps} SR: {successes: .2f} Done: {dones}"
+        desc = f"{run_num}: Step: {len(frames)}/{max_steps} SR: {successes: .2f}"
         bar.set_description(desc)
 
         if successes == 1:  # dones.all():
@@ -71,10 +72,10 @@ def rollout(
 
     env.reset()
 
-    imageio.mimsave(f"ObsVids/{env_name}_rollout.mp4", frames, fps=30)
+    imageio.mimsave(f"ObsVids/{env_name}_rollout{run_num}.mp4", frames, fps=30)
 
     return {
-        f"{env_name}/video": wandb.Video(f"ObsVids/{env_name}_rollout.mp4", format="mp4"),
+        f"{env_name}/video": wandb.Video(f"ObsVids/{env_name}_rollout{run_num}.mp4", format="mp4"),
         "len": len(frames),
         "sr": successes,
     }
